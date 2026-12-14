@@ -38,8 +38,11 @@ One directory per physical product (some share a `board_name`):
   `board_name BETAFPVG473`), BF 4.5.0, factory config
 - `AIR75_G473/` — the complete **AIR75 75mm drone** (same `board_name BETAFPVG473`), BF 4.5.0,
   backup with the external clock enabled (`system_hse_mhz = 8`)
-- `BETAFPVG473_V2/` — newer STM32G473 revision (`board_name BETAFPVG473_V2`), **BF 4.5.3**,
-  captured at factory defaults (no craft name, no tuned profiles)
+- `BETAFPVG473_V2/` — newer STM32G473 revision (`board_name BETAFPVG473_V2`); **two units**,
+  told apart by `mcu_id`: the `20260605` backups (`mcu_id 004e0028…`, ICM-42688-P, **BF 4.5.3**,
+  factory defaults) and the `20261213` backups (`mcu_id 00070027…`, **BMI270**, **BF
+  2026.6.0-alpha**, craft name "AIR75 F", tuned). The `20261213` CLI file also carries
+  `resource`, `timer` and `dma show` after its `diff all`
 
 `BETAFPVG473/` and `AIR75_G473/` are different products on the same `BETAFPVG473` target. The
 FC's factory firmware sets `craft_name` to "AIR75", so the craft name does **not** distinguish
@@ -196,7 +199,7 @@ boards. Scratch notes, not a restorable backup.
 - Timestamps in filenames (`YYYYMMDD_HHMMSS`) order backups; the newest reflects current
   hardware state. Keep older backups rather than overwriting — they are the change history.
 - All boards are manufacturer `BEFH`. Across the **board-directory CLI backups**, firmware is
-  **Betaflight 4.5.0** (MSP API 1.46) except `BETAFPVG473_V2`, which is on **4.5.3** (the `OEM/`
+  **Betaflight 4.5.0** (MSP API 1.46) except `BETAFPVG473_V2`: its 2026-06 unit on **4.5.3**, its BMI270 unit on **2026.6.0-alpha** (the `OEM/`
   firmware packages carry their own versions — see *OEM firmware* above, and the
   Betaflight-mule Pavo Pico II flies **2026.6.1** / MSP API 1.48 — see *Upgrade campaigns*). The `# version` line in
   each file records the exact firmware build; preserve it when editing. (4.5.3 falls in the 4.5.2–4.5.4 window of the G4

@@ -17,7 +17,7 @@ upgraded to **2026.6.1** for CHIRP/sysid test flights — see
 | `BETAFPVF405/`    | STM32F405 | `BETAFPVF405`     | Pavo Pico II (dRehmFlight test aircraft) | 4.5.0 |
 | `BETAFPVG473/`    | STM32G473 | `BETAFPVG473`     | Air Brushless 4in1 FC (bare board) | 4.5.0    |
 | `AIR75_G473/`     | STM32G473 | `BETAFPVG473`     | AIR75 (complete drone)             | 4.5.0    |
-| `BETAFPVG473_V2/` | STM32G473 | `BETAFPVG473_V2`  | Bare board                         | 4.5.3    |
+| `BETAFPVG473_V2/` | STM32G473 | `BETAFPVG473_V2`  | Bare board; two units (see below)  | 4.5.3; 2026.6.0-alpha |
 
 `BETAFPVG473/` and `AIR75_G473/` both run the `BETAFPVG473` target but are **different
 products** — the standalone Air Brushless 4in1 flight controller vs the complete AIR75 75mm
@@ -26,8 +26,10 @@ name alone does **not** distinguish them; the folder does. The `AIR75_G473/` bac
 has the external clock enabled (`system_hse_mhz = 8`); the `BETAFPVG473/` backups are factory
 (HSI).
 
-`BETAFPVG473_V2` is a newer hardware revision running Betaflight 4.5.3; its backup is at
-factory defaults (no craft name or tuned PID profiles).
+`BETAFPVG473_V2` is a newer hardware revision. Two units are archived, told apart by
+`mcu_id`: the `20260605` backups (ICM-42688-P, Betaflight 4.5.3, factory defaults) and the
+`20261213` backups (BMI270, Betaflight 2026.6.0-alpha, craft name "AIR75 F", tuned; its CLI
+file adds `resource`, `timer` and `dma show`).
 
 ## CLI config backups
 
