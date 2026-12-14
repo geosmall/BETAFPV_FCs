@@ -18,6 +18,7 @@ upgraded to **2026.6.1** for CHIRP/sysid test flights — see
 | `BETAFPVG473/`    | STM32G473 | `BETAFPVG473`     | Air Brushless 4in1 FC (bare board) | 4.5.0    |
 | `AIR75_G473/`     | STM32G473 | `BETAFPVG473`     | AIR75 (complete drone)             | 4.5.0    |
 | `BETAFPVG473_V2/` | STM32G473 | `BETAFPVG473_V2`  | Bare board; two units (see below)  | 4.5.3; 2026.6.0-alpha |
+| `PAVO20_PRO_II_G473/` | STM32G473 | `BETAFPVG473_V3` | Pavo20 Pro II Brushless (complete drone; ICM-42605) | 2025.12.2 |
 
 `BETAFPVG473/` and `AIR75_G473/` both run the `BETAFPVG473` target but are **different
 products** — the standalone Air Brushless 4in1 flight controller vs the complete AIR75 75mm

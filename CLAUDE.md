@@ -43,6 +43,11 @@ One directory per physical product (some share a `board_name`):
   factory defaults) and the `20261213` backups (`mcu_id 00070027…`, **BMI270**, **BF
   2026.6.0-alpha**, craft name "AIR75 F", tuned). The `20261213` CLI file also carries
   `resource`, `timer` and `dma show` after its `diff all`
+- `PAVO20_PRO_II_G473/` — the complete **Pavo20 Pro II Brushless** (`board_name
+  BETAFPVG473_V3`, `mcu_id 00510021…`), **BF 2025.12.2**, as received: ICM-42605 gyro (not in
+  the target's `config.h` IMU list), DPS310 baro, Puya flash, MSP OSD (DJI O4 profile names),
+  board mounted `align_board_roll = 180`, `align_board_yaw = 45`. Its CLI file also carries
+  `resource`, `timer` and `dma show` after its `diff all`
 
 `BETAFPVG473/` and `AIR75_G473/` are different products on the same `BETAFPVG473` target. The
 FC's factory firmware sets `craft_name` to "AIR75", so the craft name does **not** distinguish

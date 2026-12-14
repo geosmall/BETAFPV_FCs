@@ -1,0 +1,297 @@
+# 
+
+# version
+# Betaflight / STM32G47X (G473) 2025.12.2 Mar 12 2026 / 01:13:04 (79065c96b) MSP API: 1.47
+# config rev: e378347
+# board: manufacturer_id: BEFH, board_name: BETAFPVG473_V3
+
+# status
+MCU: STM32G474 CLK=168MHz (PLLR-HSE), Vref=3.28V, Core temp=35degC
+STACK: 2048b (0x2001fff0)
+CONFIG: CONFIGURED (4139b / 8192b)
+
+DEVICES DETECTED: SPI=1, I2C=1 (0 errors)
+GYRO: (1) ICM42605 enabled locked dma
+ACC: ICM42605
+BARO: DPS310
+GPS: NOT ENABLED
+OSD: MSP (53 x 20)
+FLASH: JEDEC ID=0x00852018 16M
+
+BUILD KEY: d4425b827eb18e20b0e19b8ebcf0a848 (2025.12.2)
+
+System Uptime: 20 seconds
+CPU:56%, cycle time: 124, GYRO rate: 8064, RX rate: 0, System rate: 9
+Voltage: 0.00V (0S battery - NOT PRESENT)
+Arming disable flags: RXLOSS CLI
+
+# diff all
+
+# version
+# Betaflight / STM32G47X (G473) 2025.12.2 Mar 12 2026 / 01:13:04 (79065c96b) MSP API: 1.47
+# config rev: e378347
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name BETAFPVG473_V3
+manufacturer_id BEFH
+mcu_id 00510021594650032035314c
+signature 
+
+# name: Pavo20 Pro II
+
+# resources
+resource LED_STRIP 1 A09
+resource SERIAL_TX 1 NONE
+
+# timer
+timer A09 AF6
+# pin A09: TIM1 CH2 (AF6)
+
+# dma
+dma pin A09 8
+# pin A09: DMA2 Channel 1 Request 43
+
+# feature
+feature TELEMETRY
+feature LED_STRIP
+feature OSD
+
+# serial
+serial UART1 0 115200 57600 0 115200
+serial UART3 64 115200 57600 0 115200
+
+# led
+led 0 0,0::CB:9
+led 1 1,0::CB:9
+led 2 2,0::CB:9
+led 3 3,0::CB:9
+led 4 4,0::CB:9
+led 5 5,0::CB:9
+led 6 6,0::CB:9
+led 7 0,1::CB:9
+led 8 1,1::CB:9
+led 9 2,1::CB:9
+led 10 3,1::CB:9
+led 11 4,1::CB:9
+led 12 5,1::CB:9
+led 13 6,1::CB:9
+led 14 2,3::C:6
+led 15 3,3::C:6
+
+# aux
+aux 0 0 0 1700 2100 0 0
+aux 1 1 1 900 1300 0 0
+aux 2 2 1 1300 1700 0 0
+aux 3 13 2 1700 2100 0 0
+aux 4 15 4 1700 2100 0 0
+aux 5 35 3 1650 2100 0 0
+
+# master
+set gyro_lpf1_static_hz = 0
+set gyro_lpf2_static_hz = 600
+set dyn_notch_count = 1
+set dyn_notch_q = 500
+set dyn_notch_min_hz = 150
+set gyro_lpf1_dyn_min_hz = 0
+set acc_calibration = -34,23,-129,1
+set mag_hardware = NONE
+set motor_idle = 950
+set dshot_bidir = ON
+set motor_pwm_protocol = DSHOT300
+set motor_poles = 12
+set motor_output_reordering = 2,3,0,1,4,5,6,7
+set align_board_roll = 180
+set align_board_yaw = 45
+set vbat_max_cell_voltage = 440
+set ibata_scale = 280
+set ibata_offset = 70
+set small_angle = 180
+set pid_process_denom = 2
+set simplified_gyro_filter_multiplier = 120
+set osd_rssi_dbm_alarm = -98
+set osd_vbat_pos = 2594
+set osd_rssi_pos = 192
+set osd_link_quality_pos = 2466
+set osd_rssi_dbm_pos = 2434
+set osd_rsnr_pos = 160
+set osd_tim_2_pos = 3630
+set osd_flymode_pos = 3535
+set osd_throttle_pos = 3503
+set osd_crosshairs_pos = 2361
+set osd_current_pos = 2625
+set osd_craft_name_pos = 2613
+set osd_warnings_pos = 14837
+set osd_esc_tmp_pos = 129
+set osd_core_temp_pos = 225
+set debug_mode = GYRO_FILTERED
+set craft_name = Pavo20 Pro II
+
+profile 0
+
+# profile 0
+set profile_name = O4 Pro
+set dterm_lpf1_dyn_min_hz = 86
+set dterm_lpf1_dyn_max_hz = 172
+set dterm_lpf1_static_hz = 86
+set dterm_lpf2_static_hz = 172
+set iterm_relax_cutoff = 5
+set p_pitch = 54
+set i_pitch = 97
+set d_pitch = 45
+set f_pitch = 86
+set p_roll = 47
+set i_roll = 84
+set d_roll = 36
+set f_roll = 75
+set p_yaw = 47
+set i_yaw = 84
+set f_yaw = 75
+set d_max_roll = 36
+set d_max_pitch = 45
+set auto_profile_cell_count = 4
+set simplified_master_multiplier = 105
+set simplified_d_gain = 115
+set simplified_d_max_gain = 0
+set simplified_feedforward_gain = 60
+set simplified_pitch_d_gain = 110
+set simplified_pitch_pi_gain = 110
+set simplified_dterm_filter_multiplier = 115
+set tpa_rate = 70
+set tpa_breakpoint = 1340
+
+profile 1
+
+# profile 1
+set profile_name = DJI O4
+set dterm_lpf1_dyn_min_hz = 86
+set dterm_lpf1_dyn_max_hz = 172
+set dterm_lpf1_static_hz = 86
+set dterm_lpf2_static_hz = 172
+set iterm_relax_cutoff = 5
+set p_pitch = 48
+set i_pitch = 86
+set d_pitch = 38
+set f_pitch = 45
+set p_roll = 40
+set i_roll = 72
+set d_roll = 29
+set f_roll = 37
+set p_yaw = 40
+set i_yaw = 72
+set f_yaw = 37
+set d_max_roll = 29
+set d_max_pitch = 38
+set auto_profile_cell_count = 4
+set simplified_master_multiplier = 90
+set simplified_d_gain = 110
+set simplified_d_max_gain = 0
+set simplified_feedforward_gain = 35
+set simplified_pitch_d_gain = 115
+set simplified_pitch_pi_gain = 115
+set simplified_dterm_filter_multiplier = 115
+set tpa_rate = 70
+set tpa_breakpoint = 1280
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 1
+
+rateprofile 0
+
+# rateprofile 0
+set thr_mid = 34
+set thr_expo = 40
+set thr_hover = 34
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+# restore original rateprofile selection
+rateprofile 0
+
+# save configuration
+save
+
+# resource
+resource BEEPER 1 A08
+resource MOTOR 1 B00
+resource MOTOR 2 B01
+resource MOTOR 3 B06
+resource MOTOR 4 B09
+resource LED_STRIP 1 A09
+resource SERIAL_TX 2 A02
+resource SERIAL_TX 3 B10
+resource SERIAL_TX 4 C10
+resource SERIAL_RX 1 A10
+resource SERIAL_RX 2 A03
+resource SERIAL_RX 3 B11
+resource SERIAL_RX 4 C11
+resource I2C_SCL 1 A15
+resource I2C_SDA 1 B07
+resource LED 1 C06
+resource LED 2 C04
+resource SPI_SCK 1 A05
+resource SPI_SCK 2 B13
+resource SPI_SCK 3 B03
+resource SPI_SDI 1 A06
+resource SPI_SDI 2 B14
+resource SPI_SDI 3 B04
+resource SPI_SDO 1 A07
+resource SPI_SDO 2 B15
+resource SPI_SDO 3 B05
+resource ADC_BATT 1 A04
+resource ADC_CURR 1 A00
+resource PINIO 1 A13
+resource FLASH_CS 1 C13
+resource GYRO_EXTI 1 C15
+resource GYRO_CS 1 C14
+resource GYRO_CLKIN 1 A01
+
+# timer
+timer B02 AF2
+# pin B02: TIM5 CH1 (AF2)
+timer B00 AF2
+# pin B00: TIM3 CH3 (AF2)
+timer B01 AF2
+# pin B01: TIM3 CH4 (AF2)
+timer B06 AF2
+# pin B06: TIM4 CH1 (AF2)
+timer B09 AF2
+# pin B09: TIM4 CH4 (AF2)
+timer A01 AF1
+# pin A01: TIM2 CH2 (AF1)
+timer A09 AF6
+# pin A09: TIM1 CH2 (AF6)
+
+# dma show
+
+Currently active DMA:
+--------------------
+DMA1 Channel 1: DSHOT_BITBANG 2
+DMA1 Channel 2: SPI_SDO 1
+DMA1 Channel 3: SPI_SDI 1
+DMA1 Channel 4: SPI_SDO 3
+DMA1 Channel 5: SPI_SDI 3
+DMA1 Channel 6: FREE
+DMA1 Channel 7: ADC 1
+DMA1 Channel 8: ADC 2
+DMA2 Channel 1: LED_STRIP
+DMA2 Channel 2: FREE
+DMA2 Channel 3: FREE
+DMA2 Channel 4: FREE
+DMA2 Channel 5: FREE
+DMA2 Channel 6: FREE
+DMA2 Channel 7: FREE
+DMA2 Channel 8: FREE
+
